@@ -161,13 +161,6 @@ $plans = [
     ],
 ];
 
-$messages = [
-    'hello_i_would_like_to_enquire_about_synq_ai_homes' => 'Hello, I would like to enquire about SYNQ AI Homes.',
-    'please_share_the_approved_1_bhk_floor_plan_for_syn' => 'Please share the approved 1 BHK floor plan for SYNQ',
-    'please_share_the_exact_synq_location_and_site_visi' => 'Please share the exact SYNQ location and site visit details',
-    'hello_please_share_synq_ai_homes_current_price_lis' => 'Hello, please share SYNQ AI Homes current price list, availability and offer terms.',
-];
-
 $content = [
     'global' => [
         'skip_to_content' => 'Skip to content',
@@ -491,7 +484,6 @@ $ui = [
     'pause' => 'Pause',
     'playSlideshow' => 'Play slideshow',
     'pauseSlideshow' => 'Pause slideshow',
-    'planRequest' => 'Please share the approved {plan} floor plan for SYNQ',
 ];
 
 $presentationArchive = [
@@ -836,10 +828,10 @@ function e($value): string
 {
     return htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
-function whatsapp(string $message): string
+function phoneLink(): string
 {
     global $config;
-    return 'https://wa.me/' . preg_replace('/\D/', '', $config['whatsapp']) . '?text=' . rawurlencode($message);
+    return 'tel:+' . preg_replace('/\D/', '', $config['whatsapp']);
 }
 function jsonForScript(array $data): string
 {
@@ -3366,12 +3358,12 @@ function jsonForScript(array $data): string
     </style>
 </head>
 
-<body data-whatsapp="<?= e($config['whatsapp']) ?>"><a class="skip" href="#overview"><?= e($content['global']['skip_to_content']) ?></a>
+<body><a class="skip" href="#overview"><?= e($content['global']['skip_to_content']) ?></a>
     <header><a aria-label="<?= e($content['global']['aria_label_synq_home']) ?>" class="brand" href="#"><?= e($content['global']['synq']) ?><span><?= e($content['global']['ai_homes_by_highlife']) ?></span></a>
         <nav aria-label="<?= e($content['global']['aria_label_main_navigation']) ?>" id="nav"><?php foreach ($navigation as $index => $item): ?>
                 <a href="<?= e($item['href']) ?>"><?= e($item['label']) ?></a>
             <?php endforeach; ?>
-        </nav><a class="header-cta" href="<?= e(whatsapp($messages['hello_i_would_like_to_enquire_about_synq_ai_homes'])) ?>"><?= e($content['global']['let_s_connect']) ?></a><button aria-controls="nav" aria-expanded="false" aria-label="<?= e($content['global']['aria_label_open_navigation']) ?>" id="menu"><?= e($content['global']['text']) ?></button>
+        </nav><a class="header-cta" href="<?= e(phoneLink()) ?>"><?= e($content['global']['let_s_connect']) ?></a><button aria-controls="nav" aria-expanded="false" aria-label="<?= e($content['global']['aria_label_open_navigation']) ?>" id="menu"><?= e($content['global']['text']) ?></button>
     </header>
     <main>
         <section aria-label="<?= e($content['global']['aria_label_synq_residences']) ?>" aria-roledescription="carousel" class="hero relative overflow-hidden"><?php foreach ($heroSlides as $index => $slide): ?>
@@ -3477,7 +3469,7 @@ function jsonForScript(array $data): string
                             <dt><?= e($content['plans']['area_dimensions']) ?></dt>
                             <dd><?= e($content['plans']['request_approved_plan']) ?></dd>
                         </div>
-                    </dl><a class="button green" href="<?= e(whatsapp($messages['please_share_the_approved_1_bhk_floor_plan_for_syn'])) ?>" id="plan-link"><?= e($content['plans']['request_floor_plan']) ?></a><small><?= e($content['plans']['approved_floor_plan_drawings_and_unit_areas_are_aw']) ?></small>
+                    </dl><a class="button green" href="<?= e(phoneLink()) ?>" id="plan-link"><?= e($content['plans']['request_floor_plan']) ?></a><small><?= e($content['plans']['approved_floor_plan_drawings_and_unit_areas_are_aw']) ?></small>
                 </div>
             </div>
         </section>
@@ -3512,7 +3504,7 @@ function jsonForScript(array $data): string
                 <p class="eyebrow"><?= e($content['location']['07_connected_to_what_matters']) ?></p>
                 <h2><?= e($content['location']['a_greener_outlook']) ?><br /><span><?= e($content['location']['a_connected_address']) ?></span></h2>
                 <p class="lead"><?= e($content['location']['greater_noida_west']) ?></p>
-                <p><?= e($content['location']['a_130_metre_wide_road_and_an_adjacent_100_metre_gr']) ?></p><a class="text-link" href="<?= e(whatsapp($messages['please_share_the_exact_synq_location_and_site_visi'])) ?>"><?= e($content['location']['request_exact_location']) ?></a>
+                <p><?= e($content['location']['a_130_metre_wide_road_and_an_adjacent_100_metre_gr']) ?></p><a class="text-link" href="<?= e(phoneLink()) ?>"><?= e($content['location']['request_exact_location']) ?></a>
             </div>
             <div class="location-list"><?php foreach ($location as $index => $item): ?>
                     <div><span><?= e($item['number']) ?></span>
@@ -3532,7 +3524,7 @@ function jsonForScript(array $data): string
                 <h3><?= e($content['price']['your_home']) ?><br /><?= e($content['price']['your_possibilities']) ?></h3>
                 <div class="price-line"><span><?= e($content['price']['current_pricing']) ?></span><strong><?= e($content['price']['on_request']) ?></strong></div>
                 <div class="price-line"><span><?= e($content['price']['payment_options']) ?></span><strong><?= e($content['price']['40_40_20_clp']) ?></strong></div>
-                <p><?= e($content['price']['ask_for_the_current_developer_price_list_unit_avai']) ?></p><a class="button green" href="<?= e(whatsapp($messages['hello_please_share_synq_ai_homes_current_price_lis'])) ?>"><?= e($content['price']['get_the_current_price_list']) ?></a>
+                <p><?= e($content['price']['ask_for_the_current_developer_price_list_unit_avai']) ?></p><a class="button green" href="<?= e(phoneLink()) ?>"><?= e($content['price']['get_the_current_price_list']) ?></a>
             </div>
         </section>
         <section class="section overview" id="about">
@@ -3584,7 +3576,7 @@ function jsonForScript(array $data): string
     </main>
     <footer>
         <div class="footer-top"><a class="brand" href="#"><?= e($content['footer']['synq']) ?><span><?= e($content['footer']['ai_homes_by_highlife']) ?></span></a>
-            <p><?= e($content['footer']['a_home_in_sync_with_you']) ?></p><a href="<?= e(whatsapp($messages['hello_i_would_like_to_enquire_about_synq_ai_homes'])) ?>"><?= e($config['phone_display']) ?> ↗</a>
+            <p><?= e($content['footer']['a_home_in_sync_with_you']) ?></p><a href="<?= e(phoneLink()) ?>"><?= e($config['phone_display']) ?> ↗</a>
         </div>
         <!-- <p class="footer-note"><?= e($content['footer']['design_preview_based_on_the_supplied_project_prese']) ?></p> -->
         <!-- <div class="footer-bottom"><span><?= e($content['footer']['synq_greater_noida_west']) ?></span><span><?= e($content['footer']['enquiries_through_moneytree_realty']) ?></span><a href="#"><?= e($content['footer']['back_to_top']) ?></a></div> -->

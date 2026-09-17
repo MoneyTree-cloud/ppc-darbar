@@ -56,7 +56,6 @@ document.querySelectorAll('[data-plan]').forEach(button => button.addEventListen
     $('#plan-description').textContent = plan.description;
     $('#plan-image').src = plan.image;
     $('#plan-image').alt = plan.alt;
-    $('#plan-link').href = 'https://wa.me/' + document.body.dataset.whatsapp + '?text=' + encodeURIComponent(ui.planRequest.replace('{plan}', plan.label));
 }));
 const dialog = $('#lightbox');
 let galleryTrigger = null,

@@ -56,10 +56,10 @@ function e($value)
 {
   return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
 }
-function wa($message)
+function tel()
 {
   global $project;
-  return 'https://wa.me/' . $project['whatsapp'] . '?text=' . rawurlencode($message);
+  return 'tel:+' . $project['whatsapp'];
 }
 ?>
 <!doctype html>
@@ -616,8 +616,8 @@ function wa($message)
     </div>
   </footer>
 
-  <a id="waFloat" target="_blank" aria-label="Open WhatsApp" href="<?= e(wa('Hi, I am interested in AI Homes by Highlife. Please share the latest details.')) ?>" class="float fixed z-40 right-4 bottom-4 sm:right-6 sm:bottom-6 btn w-14 h-14 flex items-center justify-center rounded-full bg-[#25D366] text-black shadow-2xl" title="Open WhatsApp"><svg width="27" height="27" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M20.5 3.5A11.9 11.9 0 0 0 12.03 0C5.47 0 .13 5.34.13 11.9c0 2.1.55 4.15 1.59 5.96L.03 24l6.28-1.65a11.85 11.85 0 0 0 5.72 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.44-8.41Zm-8.47 18.3h-.01a9.86 9.86 0 0 1-5.02-1.38l-.36-.21-3.73.98 1-3.64-.23-.37a9.9 9.9 0 1 1 8.35 4.62Zm5.43-7.4c-.3-.15-1.78-.88-2.05-.98-.28-.1-.48-.15-.69.15-.2.3-.79.98-.97 1.18-.18.2-.36.23-.66.08-.3-.15-1.25-.46-2.39-1.47-.88-.78-1.47-1.74-1.64-2.04-.17-.3-.02-.46.13-.61.14-.14.3-.36.45-.54.15-.18.2-.31.3-.51.1-.2.05-.38-.03-.53-.08-.15-.69-1.66-.94-2.28-.25-.6-.5-.52-.69-.53h-.59c-.2 0-.53.08-.81.38-.28.3-1.06 1.04-1.06 2.54s1.09 2.95 1.24 3.15c.15.2 2.14 3.27 5.19 4.58.73.32 1.3.51 1.74.65.73.23 1.4.2 1.93.12.59-.09 1.78-.73 2.03-1.43.25-.7.25-1.3.18-1.43-.07-.13-.27-.2-.56-.35Z" />
+  <a id="callFloat" aria-label="Call us" href="<?= e(tel()) ?>" class="float fixed z-40 right-4 bottom-4 sm:right-6 sm:bottom-6 btn w-14 h-14 flex items-center justify-center rounded-full bg-emerald-500 text-black shadow-2xl" title="Call us"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.24.2 2.45.57 3.57a1 1 0 0 1-.25 1.02z" />
     </svg></a>
 
   <script>window.SYNQIQ_ROOMS = <?= json_encode($rooms, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>;</script>
