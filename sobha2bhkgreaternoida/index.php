@@ -252,6 +252,7 @@
 
     <div class="fixed-form hide-for-mobile">
         <form class="bottom-form glass" action="process.php" method="POST" id="bottomForm">
+            <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp-field">
             <input type="text" name="name" placeholder="Your Name" required aria-label="Your Name">
             <input type="tel" name="phone" placeholder="Phone Number" required aria-label="Phone Number" required minlength="10" maxlength="10" pattern="[6-9][0-9]{9}" title="Please enter a valid 10-digit Indian mobile number">
             <input type="email" name="email" placeholder="Email Address" required aria-label="Email Address">
@@ -1484,6 +1485,7 @@ Whether you are a first-time buyer, an investor, or a family looking for a moder
                         <h3>
                             Fill Your Details Below
                         </h3>
+                        <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp-field">
                         <input type="text" name="name" placeholder="Your Name" required>
                         <input type="email" name="email" placeholder="Email Address" required>
                         <input type="tel" name="phone" placeholder="Phone Number" required minlength="10" maxlength="10" pattern="[6-9][0-9]{9}" title="Please enter a valid 10-digit Indian mobile number">
@@ -1797,6 +1799,7 @@ Whether you are a first-time buyer, an investor, or a family looking for a moder
             <button class="popup-close" id="popupClose" aria-label="Close">&times;</button>
             <h3>Enquire Now</h3>
             <form id="popupEnquiryForm" action="process.php" method="POST">
+                <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp-field">
                 <input type="text" name="name" placeholder="Your Name" required>
                 <input type="tel" name="phone" placeholder="Phone Number" required minlength="10" maxlength="10" pattern="[6-9][0-9]{9}" title="Please enter a valid 10-digit Indian mobile number">
                 <input type="email" name="email" placeholder="Email Address" required>
@@ -1866,11 +1869,12 @@ Whether you are a first-time buyer, an investor, or a family looking for a moder
                                 // Submit form using fetch
                                 fetch(form.action, {
                                         method: 'POST',
-                                        body: new FormData(form)
+                                        body: new FormData(form),
+                                        headers: { 'X-Requested-With': 'XMLHttpRequest' }
                                     })
                                     .then(response => response.json())
                                     .then(data => {
-                                        if (data.status === 'success') {
+                                        if (data.success) {
                                             // Success: form will be reset, popup closed, and then redirected.
                                             // No toast message needed for success due to redirect.
                                             form.reset();
@@ -1878,9 +1882,7 @@ Whether you are a first-time buyer, an investor, or a family looking for a moder
                                                 popupOverlay.classList.remove('show');
                                             }
                                             // Redirect to thank you page
-                                            if (data.redirect) {
-                                                window.location.href = data.redirect;
-                                            }
+                                            window.location.href = data.redirect || 'thank-you.php';
                                         } else {
                                             // Show error message
                                             showToast(data.message, 'error');

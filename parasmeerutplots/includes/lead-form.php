@@ -74,6 +74,7 @@ function test_input($data)
 
     <form action="process-form.php" method="POST" class="space-y-4">
         <input type="hidden" name="lead_form" value="1">
+        <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp-field">
 
         <div class="form-control">
             <label for="name" class="sr-only">Full Name</label>

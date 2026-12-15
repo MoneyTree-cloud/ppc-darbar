@@ -203,6 +203,7 @@
       <p>Download Project Brochure </p>
       
       <form action="process.php" method="POST">
+    <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp-field">
     <input type="text" name="name" placeholder="Name*" required>
     <input type="email" name="email" placeholder="Email*" required>
     <input type="tel" name="phone" placeholder="Phone*" required minlength="10" maxlength="10" pattern="[6-9][0-9]{9}" title="Please enter a valid 10-digit Indian mobile number">
@@ -1187,6 +1188,7 @@
                    </h3>
                 </div>
                 <form action="process.php" method="POST">
+                <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp-field">
                 <div class="offer_form_div row">
                    <div class="form-group col-lg-6 col-12">
                       <input type="text" class="form-control" onkeydown="chkallLetter(event)"
@@ -1881,6 +1883,7 @@ $(function () {
     <div class="gold-line"></div>
 
     <form id="SDV_Form" action="process.php" method="POST" novalidate>
+      <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp-field">
       <input type="text" name="name" placeholder="Full Name*">
       <div class="error-msg" id="error-name">Please enter your name.</div>
 
@@ -1918,7 +1921,7 @@ $(function () {
     btn.disabled = true;
     btn.innerHTML = 'Submitting...';
 
-    fetch('process.php', { method: 'POST', body: new FormData(form) })
+    fetch('process.php', { method: 'POST', body: new FormData(form), headers: { 'X-Requested-With': 'XMLHttpRequest' } })
       .then(function(r) { return r.json(); })
       .then(function(data) {
         if (data.success) {

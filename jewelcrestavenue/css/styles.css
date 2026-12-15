@@ -710,4 +710,12 @@ details summary::-webkit-details-marker { display: none; }
 .lb { position: fixed; inset: 0; background: rgba(11,11,13,.94); z-index: 500; display: none; align-items: center; justify-content: center; padding: 32px; }
 .lb.open { display: flex; }
 .lb img { max-width: 90vw; max-height: 88vh; border: 1px solid var(--gold); }
+
+/* --------------- honeypot --------------- */
+.hp-field {
+  position: absolute !important;
+  left: -9999px !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
 .lb__close { position: absolute; top: 24px; right: 32px; color: var(--text-ivory); font-size: 40px; line-height: 1; }

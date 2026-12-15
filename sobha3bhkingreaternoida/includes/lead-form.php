@@ -42,10 +42,9 @@ $formId = 'leadForm_' . preg_replace('/[^a-z0-9_]/i', '', $formSource);
         </select>
     </div>
 
-    <!-- Honeypots (kept off-screen; bots fill them, humans don't) -->
+    <!-- Honeypot (kept off-screen; bots fill it, humans don't) -->
     <div class="hp-field" aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden">
         <label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
-        <label>Company<input type="text" name="company_website" tabindex="-1" autocomplete="off"></label>
     </div>
 
     <input type="hidden" name="form_source" value="<?= htmlspecialchars($formSource) ?>">

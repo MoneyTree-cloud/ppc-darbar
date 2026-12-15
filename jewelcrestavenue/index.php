@@ -189,6 +189,7 @@ $siteUrl = 'https://jewelcrestavenue.com/';
       <form action="process-form.php" method="POST" data-ajax id="heroForm" novalidate>
         <input type="hidden" name="form_source" value="hero_form">
         <input type="hidden" name="interested_in" value="General Retail Enquiry">
+        <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp-field">
         <div class="form-group">
           <label for="hero_name">Name</label>
           <input type="text" id="hero_name" name="name" placeholder="Full name" required>
@@ -777,6 +778,7 @@ $siteUrl = 'https://jewelcrestavenue.com/';
       <p class="caption">Our team replies within one business hour.</p>
       <form action="process-form.php" method="POST" data-ajax id="contactForm" novalidate>
         <input type="hidden" name="form_source" value="contact_form">
+        <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp-field">
         <div class="form-group">
           <label for="c_name">Name</label>
           <input type="text" id="c_name" name="name" placeholder="Full name" required>

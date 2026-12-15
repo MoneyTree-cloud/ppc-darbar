@@ -79,6 +79,13 @@
             scroll-behavior: smooth;
         }
 
+        .hp-field {
+            position: absolute !important;
+            left: -9999px !important;
+            opacity: 0 !important;
+            pointer-events: none !important;
+        }
+
         .font-playfair {
             font-family: 'Playfair Display', serif;
         }
@@ -542,6 +549,7 @@ With world-class amenities and thoughtfully planned spaces, M3M The Line creates
                     </div>
                     <div class="bg-gray-50 p-8 rounded-lg shadow-lg">
                         <form id="pageContactForm" aria-label="M3M The Line Enquiry Form">
+                            <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp-field">
                             <div class="mb-4">
                                 <label for="contact_name" class="block text-gray-700 font-semibold mb-2">Full Name</label>
                                 <input type="text" id="contact_name" name="name" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500" placeholder="Enter your name" required>
@@ -626,6 +634,7 @@ With world-class amenities and thoughtfully planned spaces, M3M The Line creates
             <h3 id="enqTitle" class="text-2xl font-bold font-playfair mb-2 text-gray-800">Get Exclusive Details — M3M The Line</h3>
             <p class="text-gray-600 mb-6">Receive the official <strong>M3M The Line</strong> brochure, price list and availability.</p>
             <form id="popupEnquiryForm">
+                <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp-field">
                 <div class="mb-4">
                     <label for="popup_name" class="block text-gray-700 font-semibold mb-2">Full Name</label>
                     <input type="text" id="popup_name" name="name" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500" placeholder="Enter your name" required>
@@ -691,14 +700,14 @@ With world-class amenities and thoughtfully planned spaces, M3M The Line creates
                     submitButton.disabled = true;
                     submitButton.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Submitting...`;
 
-                    fetch('process.php', { method:'POST', body: formData, redirect:'follow' })
+                    fetch('process.php', { method:'POST', body: formData, redirect:'follow', headers: { 'X-Requested-With': 'XMLHttpRequest' } })
                       .then(response => {
                         if (response.redirected) { window.location.href = response.url; return; }
                         return response.json();
                       })
                       .then(data => {
                         if (data) {
-                            if (data.status === 'success') {
+                            if (data.success) {
                                 showToast(data.message || 'Thanks! We will get back to you shortly.','success');
                                 formElement.reset();
                                 if (formElement.id === 'popupEnquiryForm') {

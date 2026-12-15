@@ -10,6 +10,7 @@
         <h3 class="text-xl font-bold text-blue-500 mb-4 text-center">Enquire Now</h3>
 
         <form action="process-form.php" method="POST" class="space-y-4">
+            <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp-field">
             <div>
                 <input type="text" name="name" placeholder="Your Name*" required minlength="2"
                     pattern="[a-zA-Z\s\p{L}.'\\-]*" title="Name can only contain letters, spaces, dots, hyphens and apostrophes"

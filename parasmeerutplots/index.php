@@ -317,6 +317,7 @@ session_start();
                 <div class="lg:col-span-2 bg-white/95 backdrop-blur-sm rounded-lg shadow-xl p-5 animate-[fadeIn_1s_ease-out_0.6s] opacity-0" style="animation-fill-mode: forwards;">
                     <h2 class="text-lg font-bold text-blue-600 mb-3 text-center">Request Information</h2>
                     <form class="space-y-2" action="process-form.php" method="POST">
+                        <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp-field">
                         <!-- <div class="flex flex-col md:flex-row gap-2"> -->
                             <div class="md:w-full">
                                 <input type="text" name="name" placeholder="Your Name" required minlength="2" pattern="[a-zA-Z\s\p{L}.'\\-]*" title="Name can only contain letters, spaces, dots, hyphens and apostrophes" class="w-full px-3 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-transparent" />

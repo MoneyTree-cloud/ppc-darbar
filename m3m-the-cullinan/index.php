@@ -99,6 +99,12 @@
         a {
             text-decoration-line: none;
         }
+        .hp-field {
+            position: absolute !important;
+            left: -9999px !important;
+            opacity: 0 !important;
+            pointer-events: none !important;
+        }
         /* Notification styles */
         .notification {
             position: fixed;
@@ -1833,6 +1839,7 @@
             <div class="hero-form" style="background: rgba(0,0,0,0.2); backdrop-filter: blur(10px); border-radius: 12px; border: 1px solid rgba(255,255,255,0.4); padding: 2rem; width: 330px;">
                 <p style="color: white; font-size: 1.5rem; text-align: center; margin-bottom: 1rem;">Get Quote</p>
                 <form action="process.php" method="POST" autocomplete="off">
+                    <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp-field">
                     <div class="mb-3">
                         <input type="text" class="form-control" name="name" placeholder="Full Name" required
                             style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: white; padding: 0.75rem; border-radius: 6px;">
@@ -3016,6 +3023,7 @@ The residences feature impressive city views, well-planned interiors, and spacio
                             <div class="contact-form">
                                 <h3 style="color: white; margin-bottom: 2rem; text-align: center;">Quick Enquiry Form</h3>
                                 <form action="process.php" method="POST" autocomplete="off">
+                                    <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp-field">
                                     <div class="row g-3">
                                         <div class="col-12">
                                             <label for="contact-name" class="form-label text-white mb-2">Full Name</label>
@@ -3265,6 +3273,7 @@ The residences feature impressive city views, well-planned interiors, and spacio
             <p class="text-center mb-3" style="color: rgba(255,255,255,0.8); font-size: 0.9rem;">Get exclusive offers and details within 24 hours.</p>
 
             <form action="process.php" method="POST" autocomplete="off">
+                <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp-field">
                 <div class="form-group mb-2">
                     <input type="text" class="form-control" name="name" placeholder="Full Name" required
                         style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: white; padding: 0.75rem; border-radius: 6px; font-size: 0.9rem;">
@@ -3590,11 +3599,12 @@ The residences feature impressive city views, well-planned interiors, and spacio
 
                         const resp = await fetch(form.action || 'process.php', {
                             method: form.method || 'POST',
-                            body: data
+                            body: data,
+                            headers: { 'X-Requested-With': 'XMLHttpRequest' }
                         });
                         const result = await resp.json();
 
-                        if (result.status === 'success') {
+                        if (result.success) {
                             form.reset();
                             window.location = result.redirect || 'thank-you.php';
                         } else {

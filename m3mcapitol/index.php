@@ -57,6 +57,13 @@
             scroll-padding-top: 100px;
         }
 
+        .hp-field {
+            position: absolute !important;
+            left: -9999px !important;
+            opacity: 0 !important;
+            pointer-events: none !important;
+        }
+
         body {
             font-family: var(--font-sans);
             background-color: var(--color-bg);
@@ -1029,6 +1036,7 @@
                     <div class="scroll-animate bg-gray-50 p-8 rounded-lg border border-gray-200" data-delay="150">
                         <h3 class="text-2xl font-bold text-center text-gray-800 mb-6">Request a Callback</h3>
                         <form id="main-contact-form" method="POST" action="process.php" novalidate>
+                            <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp-field">
                             <div class="mb-5">
                                 <label for="name-main" class="sr-only">Name</label>
                                 <input type="text" id="name-main" name="name" placeholder="Full Name" class="w-full p-4 bg-white border border-gray-300 rounded-lg text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] transition-all" required>
@@ -1071,6 +1079,7 @@
                 <h3 class="font-serif-display text-3xl lg:text-4xl mt-1 sm:mt-3 mb-2 sm:mb-4 text-gray-900">Unlock Exclusive Offer</h3>
                 <p class="text-gray-500 mb-6">Provide your details to receive the complete <strong>M3M Capital</strong> brochure, floor plans and current pricing.</p>
                 <form id="modal-contact-form" method="POST" action="process.php" novalidate>
+                    <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp-field">
                     <div class="mb-4">
                         <label for="name-modal" class="sr-only">Name</label>
                         <input type="text" id="name-modal" name="name" placeholder="Full Name" class="w-full p-4 bg-gray-100 border border-gray-300 rounded-lg text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] transition-all" required>
@@ -1376,7 +1385,7 @@
                 btn.disabled = true;
                 btn.innerHTML = 'Submitting...';
 
-                fetch('process.php', { method: 'POST', body: new FormData(form) })
+                fetch('process.php', { method: 'POST', body: new FormData(form), headers: { 'X-Requested-With': 'XMLHttpRequest' } })
                     .then(function(r) { return r.json(); })
                     .then(function(data) {
                         if (data.success) {

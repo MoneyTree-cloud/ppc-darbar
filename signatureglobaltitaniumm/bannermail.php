@@ -1,84 +1,21 @@
 <?php
-require_once __DIR__ . '/../env.php';
+require_once __DIR__ . '/../includes/lead-form-handler.php';
 
-$sslVerify = env('SSL_VERIFY', 'true') === 'true';
-$sslOpts = [
-    CURLOPT_SSL_VERIFYPEER => $sslVerify,
-    CURLOPT_SSL_VERIFYHOST => $sslVerify ? 2 : 0,
-];
-
-
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    http_response_code(405);
-    echo json_encode(['success' => false, 'message' => 'Method not allowed']);
-    exit;
+// This banner form has no email field — synthesize one so the CRM's
+// required-email validation passes, matching the original behavior.
+$phoneDigits = preg_replace('/\D/', '', $_POST['mobile'] ?? $_POST['phone'] ?? '');
+if (empty($_POST['email']) && $phoneDigits !== '') {
+    $_POST['email'] = 'lead+' . $phoneDigits . '@signatureglobaltitaniumm.in';
 }
 
-$isAjax = !empty($_SERVER['HTTP_X_REQUESTED_WITH']) &&
-          strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) === 'xmlhttprequest';
-
-$name        = trim($_POST['name'] ?? '');
-$mobile      = trim($_POST['mobile'] ?? '');
-$phoneDigits = preg_replace('/\D/', '', $mobile);
-
-// Validate name
-if (strlen($name) < 2) {
-    $err = 'Name must be at least 2 characters.';
-    if ($isAjax) { echo json_encode(['success' => false, 'message' => $err]); exit; }
-    die($err);
-}
-
-// Validate phone (10-digit Indian mobile)
-if (!preg_match('/^[6-9][0-9]{9}$/', $phoneDigits)) {
-    $err = 'Please enter a valid 10-digit Indian mobile number.';
-    if ($isAjax) { echo json_encode(['success' => false, 'message' => $err]); exit; }
-    die($err);
-}
-
-// Build API payload (banner form has no email input; synthesize a placeholder
-// so the CRM's required-email validation passes — CRM can filter by local-part)
-$payload = json_encode([
-    'name'         => $name,
-    'email'        => 'lead+' . $phoneDigits . '@signatureglobaltitaniumm.in',
-    'phone_number' => $phoneDigits,
-    'source'       => 'Signature Global Titanium | https://signatureglobaltitaniumm.in',
+handleLeadForm([
+    'project'       => 'Signature Global Titanium',
+    'city'          => 'Gurugram',
+    'website'       => 'https://signatureglobaltitaniumm.in',
+    'redirect'      => 'thankyou.php',
+    'errorRedirect' => 'index.html',
+    'requireEmail'  => false,
+    'phonePattern'  => '/^[6-9][0-9]{9}$/',
+    'phoneError'    => 'Please enter a valid 10-digit Indian mobile number.',
+    'message'       => 'Thank you for your enquiry!',
 ]);
-
-// POST to API
-$ch = curl_init(env('API_URL'));
-curl_setopt_array($ch, $sslOpts + [
-    CURLOPT_POST           => true,
-    CURLOPT_POSTFIELDS     => $payload,
-    CURLOPT_RETURNTRANSFER => true,
-    CURLOPT_HTTPHEADER     => [
-        'Content-Type: application/json',
-        'Accept: application/json',
-        'Authorization: Bearer ' . env('API_TOKEN'),
-    ],
-    CURLOPT_TIMEOUT => 15,
-]);
-$response = curl_exec($ch);
-$httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-curl_close($ch);
-
-sendPpcLead($name, "NA", $phoneDigits, 'https://signatureglobaltitaniumm.in', 'Gurugram', 'Signature Global Titanium');
-
-
-$ok = $httpCode >= 200 && $httpCode < 300;
-
-if ($isAjax) {
-    header('Content-Type: application/json');
-    echo json_encode([
-        'success'  => $ok,
-        'message'  => $ok ? 'Thank you for your enquiry!' : 'Something went wrong. Please try again.',
-        'redirect' => $ok ? 'thankyou.php' : null,
-    ]);
-    exit;
-}
-
-if ($ok) {
-    header('Location: thankyou.php');
-    exit;
-}
-
-echo 'Something went wrong. Please try again.';

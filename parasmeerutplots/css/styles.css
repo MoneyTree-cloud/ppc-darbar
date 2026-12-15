@@ -1,5 +1,13 @@
 /* Custom styles for Paras Meerut Plots */
 
+/* Honeypot field - hidden from real users, catches bots */
+.hp-field {
+  position: absolute !important;
+  left: -9999px !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
 /* Base styles */
 body {
     font-family: 'Poppins', sans-serif;
